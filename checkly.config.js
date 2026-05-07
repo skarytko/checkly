@@ -23,7 +23,7 @@ const config = defineConfig({
     /** The Checkly Runtime identifier, determining npm packages and the Node.js version available at runtime.
      * See https://www.checklyhq.com/docs/cli/npm-packages/
      */
-    runtimeId: '2025.04',
+    runtimeId: '2026.04',
     /* A glob pattern that matches the Checks inside your repo, see https://www.checklyhq.com/docs/constructs/including-checks/#checks-checkmatch */
     checkMatch: '**/__checks__/**/*.check.js',
     /* Global configuration option for Browser and Multistep checks. See https://www.checklyhq.com/docs/browser-checks/playwright-test/#global-configuration */
@@ -41,7 +41,8 @@ const config = defineConfig({
       testMatch: '**/__checks__/**/*.spec.js',
     },
     // Playwright Check Suites definition, run the whole Playwright Test Suite in a Check
-    playwrightConfigPath: './playwright.config.js',
+    // playwrightConfigPath: './playwright.config.js',
+    /*
     playwrightChecks: [
       {
         logicalId: 'playwright-check-suite',
@@ -49,10 +50,13 @@ const config = defineConfig({
         //Use `testCommand: npx playwright test` to filter the tests you want to run
       }
     ],
+    */
   },
   cli: {
     /* The default datacenter location to use when running npx checkly test */
-    runLocation: 'eu-central-1',
+    // runLocation: 'eu-central-1',
+    /* The defaul private run location to use when running npx checkly test */
+    privateRunLocation: ['home-base'],
     /* An array of default reporters to use when a reporter is not specified with the "--reporter" flag */
     reporters: ['list'],
     /* How many times to retry a failing test run when running `npx checkly test` or `npx checkly trigger` (max. 3) */

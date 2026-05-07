@@ -1,0 +1,15 @@
+const { TcpMonitor, TcpAssertionBuilder } = require('checkly/constructs')
+
+new TcpMonitor('shop-homepage-tcp-monitor', {
+  name: 'Shop Homepage TCP',
+  activated: true,
+  degradedResponseTime: 5000,
+  maxResponseTime: 5000,
+  request: {
+    hostname: 'host.docker.internal',
+    port: 8080,
+    assertions: [
+      TcpAssertionBuilder.responseTime().lessThan(2000),
+    ],
+  },
+})
