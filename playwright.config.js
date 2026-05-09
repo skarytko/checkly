@@ -22,7 +22,7 @@ module.exports = defineConfig({
 
   use: {
     // Base URL to use in actions like `await page.goto('/')`.
-    baseURL: 'https://www.danube-web.shop',
+    baseURL: process.env.BASE_URL || 'http://localhost:8080',
     viewport: { width: 1280, height: 720 },
     // Always collect trace
     trace: 'on',
@@ -35,8 +35,9 @@ module.exports = defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
     {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      name: 'Shop',
+      use: { ...devices['Desktop Chrome'] },
+      grep: /@shop/,
     },
   ],
 
