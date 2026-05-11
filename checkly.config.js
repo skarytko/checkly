@@ -48,7 +48,7 @@ const config = defineConfig({
         name: 'Shop Test Suite',
         logicalId: 'shop-suite',
         //Use `testCommand: npx playwright test` to filter the tests you want to run
-        pwProjects: ['Shop'],
+        pwProjects: ['Shop', 'Thirdy'],
         privateLocations: ['home-base'],
       }
     ],

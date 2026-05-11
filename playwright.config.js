@@ -48,6 +48,11 @@ module.exports = defineConfig({
       use: { ...devices['Desktop Chrome'] },
       grep: /@shop/,
     },
+    {
+      name: 'Thirdy',
+      use: { ...devices['Desktop Chrome'] },
+      grep: /@thirdy/,
+    },
   ],
 
 })
