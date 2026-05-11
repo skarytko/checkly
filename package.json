@@ -16,8 +16,5 @@
     "checkly": "latest",
     "dotenv": "^16.0.0",
     "jiti": "^2"
-  },
-  "dependencies": {
-    "uuid": "^14.0.0"
   }
 }

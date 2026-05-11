@@ -7,8 +7,6 @@ new MultiStepCheck('checkout-api-check', {
   activated: true,
   degradedResponseTime: 5000,
   maxResponseTime: 20000,
-  frequency: Frequency.EVERY_10M,
-  locations: ['us-east-1', 'eu-west-1'],
   code: {
     entrypoint: './checkout-api.spec.js',
   },

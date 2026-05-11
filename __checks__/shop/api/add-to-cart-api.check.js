@@ -1,8 +1,8 @@
 const { ApiCheck, AssertionBuilder } = require('checkly/constructs')
-const { v4 } = require('uuid')
 const { shopAPIChecks } = require('../utils/shop-api.group.js')
+const { randomUserId } = require('../utils/helpers')
 
-const USER_ID = v4()
+const USER_ID = randomUserId()
 
 new ApiCheck('add-to-cart-api-check', {
   name: 'Shop Add To Cart API',
