@@ -7,7 +7,7 @@ new TcpMonitor('shop-homepage-tcp-monitor', {
   degradedResponseTime: 5000,
   maxResponseTime: 5000,
   request: {
-    hostname: 'host.docker.internal:8000',
+    hostname: 'host.docker.internal',
     port: 8080,
     assertions: [
       TcpAssertionBuilder.responseTime().lessThan(2000),
