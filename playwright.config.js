@@ -1,4 +1,6 @@
-const { defineConfig, devices } = require('@playwright/test')
+const { defineConfig, devices } = require('@playwright/test');
+const { createChecklyReporter } = require('@checkly/playwright-reporter');
+
 
 module.exports = defineConfig({
   timeout: 30000,
@@ -18,7 +20,12 @@ module.exports = defineConfig({
   workers: process.env.CI ? 1 : undefined,
 
   // Reporter to use
-  reporter: 'html',
+  // reporter: 'html',
+
+  reporter: [
+    ['list'],
+    createChecklyReporter(),
+  ],
 
   use: {
     // Base URL to use in actions like `await page.goto('/')`.
@@ -30,10 +37,12 @@ module.exports = defineConfig({
   
   // Configure projects for major browsers.
   projects: [
+    /* --- IGNORE ---
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
+    */
     {
       name: 'Shop',
       use: { ...devices['Desktop Chrome'] },

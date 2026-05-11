@@ -8,7 +8,7 @@ new ApiCheck('product-recommendations-api-check', {
   degradedResponseTime: 5000,
   maxResponseTime: 20000,
   request: {
-    url: 'http://host.docker.internal:8080/api/recommendations?productIds=1YMWWN1N4O&currencyCode=USD',
+    url: '{{BASE_URL}}/api/recommendations?productIds=1YMWWN1N4O&currencyCode=USD',
     method: 'GET',
     followRedirects: true,
     skipSSL: false,

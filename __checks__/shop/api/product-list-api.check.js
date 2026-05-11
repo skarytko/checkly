@@ -8,7 +8,7 @@ new ApiCheck('product-list-api-check', {
   degradedResponseTime: 5000,
   maxResponseTime: 20000,
   request: {
-    url: 'http://host.docker.internal:8080/api/products?currencyCode=USD',
+    url: '{{BASE_URL}}/api/products?currencyCode=USD',
     method: 'GET',
     followRedirects: true,
     skipSSL: false,

@@ -5,11 +5,11 @@ const { defineConfig } = require('checkly')
  */
 const config = defineConfig({
   /* A human friendly name for your project */
-  projectName: 'Boilerplate Project',
+  projectName: 'Checkly Demo Project',
   /** A logical ID that needs to be unique across your Checkly account,
   * See https://www.checklyhq.com/docs/cli/constructs/ to learn more about logical IDs.
   */
-  logicalId: 'boilerplate-project',
+  logicalId: 'checkly-demo-project',
   /* An optional URL to your Git repo */
   repoUrl: 'https://github.com/checkly/checkly-cli',
   /* Sets default values for Checks */
@@ -30,7 +30,7 @@ const config = defineConfig({
     playwrightConfig: {
       timeout: 30000,
       use: {
-        baseURL: 'https://www.danube-web.shop',
+        baseURL: process.env.BASE_URL || 'http://localhost:8080',
         viewport: { width: 1280, height: 720 },
       }
     },
@@ -41,16 +41,16 @@ const config = defineConfig({
       testMatch: '**/__checks__/**/*.spec.js',
     },
     // Playwright Check Suites definition, run the whole Playwright Test Suite in a Check
-    // playwrightConfigPath: './playwright.config.js',
-    /*
+    playwrightConfigPath: './playwright.config.js',
     playwrightChecks: [
       {
-        logicalId: 'playwright-check-suite',
-        name: 'Playwright Check Suite Simple JS',
+        name: 'Shop Test Suite',
+        logicalId: 'shop-suite',
         //Use `testCommand: npx playwright test` to filter the tests you want to run
+        pwProjects: ['Shop'],
+        privateLocations: ['home-base'],
       }
     ],
-    */
   },
   cli: {
     /* The default datacenter location to use when running npx checkly test */

@@ -11,7 +11,7 @@ new ApiCheck('add-to-cart-api-check', {
   degradedResponseTime: 5000,
   maxResponseTime: 20000,
   request: {
-    url: 'http://host.docker.internal:8080/api/cart',
+    url: '{{BASE_URL}}/api/cart',
     method: 'POST',
     followRedirects: true,
     skipSSL: false,

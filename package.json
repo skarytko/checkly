@@ -5,11 +5,13 @@
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "env $(cat .env.local) npx playwright test",
+    "checkly:pw-test": "npx checkly pw-test --private-location=\"home-base\" --env-file=\".env.prod\""
   },
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@checkly/playwright-reporter": "^1.11.2",
     "@playwright/test": "^1",
     "checkly": "latest",
     "dotenv": "^16.0.0",

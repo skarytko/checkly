@@ -8,7 +8,7 @@ new ApiCheck('product-reviews-avg-score-api-check', {
   degradedResponseTime: 5000,
   maxResponseTime: 20000,
   request: {
-    url: 'http://host.docker.internal:8080/api/product-reviews-avg-score/0PUK6V6EV0',
+    url: '{{BASE_URL}}/api/product-reviews-avg-score/0PUK6V6EV0',
     method: 'GET',
     followRedirects: true,
     skipSSL: false,
